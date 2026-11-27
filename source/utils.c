@@ -286,7 +286,7 @@ int set_offsets(void) {
       notify("Only the retail 12.20 build (0x12200005) is supported\n");
       return -1;
     }
-    env_offset = off_1240;
+    env_offset = off_1220;
     break;
   case 0x1240:
     if (kernel_get_fw_version() != 0x12400009U) {

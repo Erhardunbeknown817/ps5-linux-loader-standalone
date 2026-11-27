@@ -129,6 +129,7 @@ extern offset_list off_1040;
 extern offset_list off_1060;
 extern offset_list off_1200;
 extern offset_list off_1202;
+extern offset_list off_1220;
 extern offset_list off_1240;
 extern offset_list off_1270;
 extern offset_list off_1300;
