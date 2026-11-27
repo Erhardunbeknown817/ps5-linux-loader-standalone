@@ -808,9 +808,6 @@ offset_list off_1100 = {
     .HV_EFI_MAP_ROOT = 0x3DCD0C8,
     .PS5_WIFI_FW_OFFSET = 0x1586110,
     .PS5_WIFI_FW_SIZE = 0x799BC,
-    /* Pro GPU table: derived from retail 16 GB images. PS5 Pro is 16 GB
-     * retail only; never substitute devkit (32 GB) values here. */
-    .PS5_PRO_GPU_FW_OFFSET = 0x257F4D0,
 };
 
 offset_list off_1120 = {
@@ -855,7 +852,6 @@ offset_list off_1120 = {
     .HV_EFI_MAP_ROOT = 0x3DCD0C8,
     .PS5_WIFI_FW_OFFSET = 0x1586110,
     .PS5_WIFI_FW_SIZE = 0x799BC,
-    .PS5_PRO_GPU_FW_OFFSET = 0x257F4D0,
 };
 
 offset_list off_1140 = {
@@ -900,7 +896,6 @@ offset_list off_1140 = {
     .HV_EFI_MAP_ROOT = 0x3DCD0C8,
     .PS5_WIFI_FW_OFFSET = 0x15860D0,
     .PS5_WIFI_FW_SIZE = 0x799BC,
-    .PS5_PRO_GPU_FW_OFFSET = 0x257F4F0,
 };
 
 offset_list off_1160 = {
@@ -934,7 +929,6 @@ offset_list off_1160 = {
     .FUN_MP3_INVOKE = 0xA86E70,
     .PS5_WIFI_FW_OFFSET = 0x1585D90,
     .PS5_WIFI_FW_SIZE = 0x799BC,
-    .PS5_PRO_GPU_FW_OFFSET = 0x257F550,
     .HV_MP_STARTUP_CALL = 0xC885D0,
     .MP_STARTUP_INIT_VECTOR = 0x3110B8,
     .DATA_CAVE = 0x2D02000,
@@ -1579,8 +1573,6 @@ offset_list off_1200 = {
     .GAD_RET_TRAMP = 0x26EA51,
     .GAD_DBREG_RESUME = 0x2ACB78,
     .NVS_SIGNATURE = 0x1A8A900,
-    .HV_EFI_MAP_ROOT = 0x3E0D070,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25A0AA0,
 };
 
 /* off_1202: generated from the Wigglez 12xx AIO build. */
@@ -1638,8 +1630,6 @@ offset_list off_1202 = {
     .GAD_RET_TRAMP = 0x26EA51,
     .GAD_DBREG_RESUME = 0x2ACB78,
     .NVS_SIGNATURE = 0x1A8A900,
-    .HV_EFI_MAP_ROOT = 0x3E0D070,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25A0AA0,
 };
 
 /* off_1240: generated from the Wigglez 12xx AIO build. */
@@ -1697,8 +1687,6 @@ offset_list off_1240 = {
     .GAD_RET_TRAMP = 0x26E8D1,
     .GAD_DBREG_RESUME = 0x2AC9F8,
     .NVS_SIGNATURE = 0x1A8A900,
-    .HV_EFI_MAP_ROOT = 0x3E0D070,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25A0AA0,
 };
 
 /* off_1270: generated from the Wigglez 12xx AIO build. */
@@ -1756,8 +1744,6 @@ offset_list off_1270 = {
     .GAD_RET_TRAMP = 0x26E8D1,
     .GAD_DBREG_RESUME = 0x2AC9F8,
     .NVS_SIGNATURE = 0x1A8A900,
-    .HV_EFI_MAP_ROOT = 0x3E0D070,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25A0AA0,
 };
 
 offset_list off_1300 = {
@@ -1795,7 +1781,6 @@ offset_list off_1300 = {
     .FUN_MP3_INVOKE = 0xA0A6C0,
     .PS5_WIFI_FW_OFFSET = 0x15050D0,
     .PS5_WIFI_FW_SIZE = 0x7A248,
-    .PS5_PRO_GPU_FW_OFFSET = 0x1A8F048,
     .HV_MP_STARTUP_CALL = 0xC0A110,
     .MP_STARTUP_INIT_VECTOR = 0x269238,
     .DATA_CAVE = 0x2D29000,
@@ -1852,7 +1837,6 @@ offset_list off_1320 = {
     .FUN_MP3_INVOKE = 0xA0A9D0,
     .PS5_WIFI_FW_OFFSET = 0x1505170,
     .PS5_WIFI_FW_SIZE = 0x7A248,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25141D0,
     .HV_MP_STARTUP_CALL = 0xC0A310,
     .MP_STARTUP_INIT_VECTOR = 0x26A798,
     .DATA_CAVE = 0x2D29000,
@@ -1928,7 +1912,6 @@ offset_list off_1340 = {
     .FUN_PRINTF = 0x25D3F0,
     .FUN_SMP_NO_RENDEVOUS_BARRIER = 0x261F38,
     .MP_STARTUP_INIT_VECTOR = 0x268D08,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25143D0,
 };
 
 offset_list off_1342 = {
@@ -1985,7 +1968,6 @@ offset_list off_1342 = {
     .FUN_PRINTF = 0x25D360,
     .FUN_SMP_NO_RENDEVOUS_BARRIER = 0x263AC8,
     .MP_STARTUP_INIT_VECTOR = 0x2687D8,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25143D0,
 };
 
 offset_list off_1360 = {
@@ -2023,7 +2005,6 @@ offset_list off_1360 = {
     .FUN_MP3_INVOKE = 0xA12D30,
     .PS5_WIFI_FW_OFFSET = 0x1518160,
     .PS5_WIFI_FW_SIZE = 0x7A248,
-    .PS5_PRO_GPU_FW_OFFSET = 0x25243F0,
     .HV_MP_STARTUP_CALL = 0xC16EE0,
     .MP_STARTUP_INIT_VECTOR = 0x269FB8,
     .DATA_CAVE = 0x2D39000,
@@ -2043,4 +2024,5 @@ offset_list off_1360 = {
     .GAD_DBREG_RESUME = 0x2529D8,
     .NVS_SIGNATURE = 0x1A1A030,
     .HV_EFI_MAP_ROOT = 0x3DF1070,
+    .PS5_PRO_GPU_FW_OFFSET = 0x25243F0,
 };

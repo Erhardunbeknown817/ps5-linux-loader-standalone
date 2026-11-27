@@ -206,14 +206,9 @@ int prepare_resume(void **shellcode_kernel, size_t *shellcode_kernel_len) {
   }
 
   uint64_t args_va = prepare_sck_args();
-  if (!args_va) {
-    notify("%04x prepare_sck_args failed (args page/validation)\n", fw);
+  if (!args_va ||
+      update_sck_args_ptr((uint64_t)*shellcode_kernel, args_va))
     return -1;
-  }
-  if (update_sck_args_ptr((uint64_t)*shellcode_kernel, args_va)) {
-    notify("%04x args_ptr marker not found\n", fw);
-    return -1;
-  }
 
   // Install shellcode_kernel in kernel space.
   for (size_t i = 0; i < shellcode_len; i += PAGE_SIZE) {
@@ -223,13 +218,11 @@ int prepare_resume(void **shellcode_kernel, size_t *shellcode_kernel_len) {
 
   if (PS5_FW_IS_11XX(fw) ? remove_xotext_1160(shellcode_len) : remove_xotext()) {
     printf("Error: could not remove xo from text\n");
-    notify("%04x remove_xotext failed\n", fw);
     return -1;
   }
 
   if (kernel_pmap_invalidate_all()) {
     printf("Error: could not invalidate pmap\n");
-    notify("%04x pmap invalidate failed\n", fw);
     return -1;
   }
 
@@ -313,20 +306,16 @@ uint64_t prepare_sck_args(void) {
   args.linux_info_va = linux_i.linux_info;
   if (PS5_FW_IS_11XX(fw) && env_offset.DATA_CAVE)
     args.data_cave_va = ktext + env_offset.DATA_CAVE;
-  if (PS5_FW_IS_11XX(fw) && validate_shellcode_kernel_args_1160(&args)) {
-    notify("%04x args validation failed (pre-copy)\n", fw);
+  if (PS5_FW_IS_11XX(fw) && validate_shellcode_kernel_args_1160(&args))
     return 0;
-  }
 
   uint64_t args_pa = alloc_page();
   // Keep the args page off the page under the #SX stack, which the wake stack
   // reaches past 0x1040 bytes. Pages taken here stay allocated.
   while (PS5_FW_IS_11XX(fw) && args_pa && pa_under_sx_stack_1160(args_pa))
     args_pa = alloc_page();
-  if (!args_pa) {
-    notify("%04x args page allocation failed\n", fw);
+  if (!args_pa)
     return 0;
-  }
 
   uint64_t args_cave = pa_to_dmap(args_pa);
   shellcode_kernel_args readback = {0};

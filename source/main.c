@@ -8,9 +8,6 @@
 #include "prepare_resume.h"
 #include "utils.h"
 #include <fcntl.h>
-#include <pthread.h>
-#include <sys/stat.h>
-#include <stdio.h>
 #include <unistd.h>
 
 // 11.60 keeps page tables from this process linked into PID 1 once the Linux
@@ -24,60 +21,7 @@ static int fail_after_staging(void) {
   return -1;
 }
 
-
-/* ---- stdout tee: every printf/notify line also lands in /data ---------- */
-struct tee_args { int rd, out, log; };
-static struct tee_args g_tee;
-
-static void *tee_main(void *arg) {
-  struct tee_args *a = (struct tee_args *)arg;
-  char buf[4096];
-  ssize_t n;
-  unsigned long long total = 0;
-  while ((n = read(a->rd, buf, sizeof(buf))) > 0) {
-    if (write(a->out, buf, (size_t)n) < 0) { /* keep draining */ }
-    if (a->log >= 0) {
-      if (write(a->log, buf, (size_t)n) > 0) {
-        total += (unsigned long long)n;
-        if (total >= 0x1000) {
-          fsync(a->log);
-          total = 0;
-        }
-      }
-    }
-  }
-  return NULL;
-}
-
-static void log_tee_start(void) {
-  int log, saved, p[2];
-  mkdir("/data/linuxdebug", 0777);
-  log = open("/data/linuxdebug/loader.log",
-             O_WRONLY | O_CREAT | O_TRUNC, 0666);
-  saved = dup(1);
-  if (log < 0 || saved < 0 || pipe(p)) {
-    if (log >= 0) close(log);
-    if (saved >= 0) close(saved);
-    return;
-  }
-  if (dup2(p[1], 1) < 0) {
-    close(p[0]); close(p[1]); close(log); close(saved);
-    return;
-  }
-  close(p[1]);
-  setvbuf(stdout, NULL, _IONBF, 0);
-  g_tee.rd = p[0];
-  g_tee.out = saved;
-  g_tee.log = log;
-  pthread_t t;
-  if (pthread_create(&t, NULL, tee_main, &g_tee)) {
-    dup2(saved, 1);
-    close(p[0]); close(log); close(saved);
-  }
-}
-
 int main(void) {
-  log_tee_start();
   if (setup_env()) {
     notify("Something went wrong while initiating.\nPlease make sure your fw "
            "is supported.");
@@ -116,11 +60,42 @@ int main(void) {
     goto err;
   }
 
+  if (linux_i.kit_type == 3 || linux_i.kit_type == 4) {
+    int pfd = open("/mnt/usb0/pro_progress.txt",
+                   O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (pfd >= 0) {
+      write(pfd, "9-main-hv-returned\n", 19);
+      fsync(pfd);
+      close(pfd);
+    }
+  }
+
   notify("Finished preparation. Going to rest mode in 5 seconds.\nPlease wait "
          "for the orange light to stop "
          "blinking and then wakeup to Linux :)\n");
 
+  if (linux_i.kit_type == 3 || linux_i.kit_type == 4) {
+    int pfd = open("/mnt/usb0/pro_progress.txt",
+                   O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (pfd >= 0) {
+      write(pfd, "10-pre-sleep\n", 13);
+      fsync(pfd);
+      close(pfd);
+    }
+  }
+
   sleep(5);
+
+  if (linux_i.kit_type == 3 || linux_i.kit_type == 4) {
+    int pfd = open("/mnt/usb0/pro_progress.txt",
+                   O_WRONLY | O_CREAT | O_APPEND, 0644);
+    if (pfd >= 0) {
+      write(pfd, "11-pre-rest-mode\n", 17);
+      fsync(pfd);
+      close(pfd);
+    }
+  }
+
   enter_rest_mode();
 
   while (1) {
