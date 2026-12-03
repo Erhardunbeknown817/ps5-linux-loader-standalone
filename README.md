@@ -1,3 +1,12 @@
+> **This repository is archived in place.** Active development, and every
+> release, now lives in the monorepo:
+>
+> **https://github.com/soniciso1/ps5-linux**
+>
+> That repo has the loader, the kernel patches and the image builder together,
+> with built loader ELFs and images published under Releases. The history here
+> is kept so old links keep working.
+
 # ps5-linux
 
 **ps5-linux** leverages patched HV vulnerabilities to transform your **PS5 Phat, Slim and Pro** console running **3.00-13.60 firmwares** into a highly capable Linux PC, unlocking its full hardware potential for desktop use. Powered by 8 CPU cores (16 threads) at **3.5 GHz** and a GPU at **2.23 GHz**, it provides enough performance to run Steam games and various emulators with impressive fluidity.
