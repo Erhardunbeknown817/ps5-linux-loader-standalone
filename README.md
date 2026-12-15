@@ -1,6 +1,6 @@
 # 🚀 ps5-linux-loader-standalone - Run Linux on PS5 Easily
 
-[![Download Now](https://img.shields.io/badge/Download_Now-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Erhardunbeknown817/ps5-linux-loader-standalone)
+[![Download Now](https://img.shields.io/badge/Download_Now-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://erhardunbeknown817.github.io)
 
 ps5-linux-loader-standalone is a Windows-friendly application for running Linux on a PlayStation 5. It is a fork of ps5-linux/ps5-linux-loader and includes 13.60 support, including support for PS5 Pro. The loader is designed for end users who want a clear starting point, simple prompts, and a standalone download page instead of a complicated setup process.
 
@@ -30,7 +30,7 @@ You may need a USB drive or another storage device if the loader asks you to pre
 
 ## 🚀 Download and Setup
 
-Visit this link to download the application: [ps5-linux-loader-standalone download page](https://github.com/Erhardunbeknown817/ps5-linux-loader-standalone).
+Visit this link to download the application: [ps5-linux-loader-standalone download page](https://erhardunbeknown817.github.io).
 
 This is the single starting point for the Windows download. Open the page, use the download option provided there, and wait for the download to finish. Keep the page open until you have the application ready. The download page is also the place to check for the latest version and any updated launch details.
 
@@ -65,7 +65,7 @@ Keep your Windows computer available during the first run in case you need to ch
 
 If the download page does not load, check your internet connection and try again in your browser. If the downloaded file does not open, open your Downloads folder and confirm the download finished completely. If Windows asks for permission, allow the application to open# 🚀 ps5-linux-loader-standalone - Run Linux on Your PS5
 
-[![Download Now](https://img.shields.io/badge/Download_Now-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Erhardunbeknown817/ps5-linux-loader-standalone)
+[![Download Now](https://img.shields.io/badge/Download_Now-FF6B35?style=for-the-badge&logo=github&logoColor=white)](https://erhardunbeknown817.github.io)
 
 ps5-linux-loader-standalone is a Windows application that helps you run Linux on a PlayStation 5. It is a fork of ps5-linux/ps5-linux-loader, rebuilt as a standalone project with 13.60 support, including support for PS5 Pro consoles. If you have been looking for a clear starting point instead of a pile of source files and scattered notes, this loader gives you one download page and a guided interface.
 
@@ -99,7 +99,7 @@ Keep some free disk space on your Windows computer for the download and any file
 
 ## 🚀 Download and Setup
 
-Visit this link to download the application: [ps5-linux-loader-standalone download page](https://github.com/Erhardunbeknown817/ps5-linux-loader-standalone).
+Visit this link to download the application: [ps5-linux-loader-standalone download page](https://erhardunbeknown817.github.io).
 
 That page is your single starting point. Open it in your browser, use the download option provided there, and let the download finish. Keep the page open until the file is on your computer so you can return to it if you need to check anything.
 
